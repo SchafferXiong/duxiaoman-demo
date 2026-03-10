@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>度小满 - 官方正版下载</title>
+    <!-- GSAP for robust animations without layout breakage -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+        :root {
+            /* Duxiaoman Primary Branding */
+            --brand-primary: #E62129;
+            /* Duxiaoman Red */
+            --brand-accent: #FF5151;
+            /* Vibrant Action Red */
+            --brand-gold-light: #FCEFD8;
+            --brand-gold-dark: #D4A35B;
+            --text-dark: #1F2229;
+            --text-light: #F5F5F7;
+            --bg-base: #FFFFFF;
+        }
+
+        /* 1. DOM Architect - V3 Standard Flex Lock */
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow: hidden;
+            /* STRICT: No native body scrolling */
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            background: #F8F9FA;
+            position: relative;
+            display: flex;
+            /* V3 STRICT FLEX ROOT */
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.1);
+        }
+
+        /* V3 Header - Fixed, Flex-Shrink */
+        .v3-header {
+            width: 100%;
+            flex-shrink: 0;
+            padding: calc(env(safe-area-inset-top) + 16px) 20px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-sizing: border-box;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .dxm-logo-box {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 900;
+            font-size: 22px;
+            box-shadow: 0 4px 10px rgba(230, 33, 41, 0.3);
+        }
+
+        /* V3 Scroll View - Independent Y-Axis */
+        .v3-scroll-view {
+            flex: 1;
+            /* V3 STRICT: Flex fill remaining space */
+            width: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            scrollbar-width: none;
+        }
+
+        .v3-scroll-view::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* V3 Footer - Sticky Action Bottom */
+        .v3-footer {
+            width: 100%;
+            flex-shrink: 0;
+            padding: 15px 24px calc(env(safe-area-inset-bottom) + 15px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-sizing: border-box;
+            z-index: 50;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 2. Media Integrator */
+        .video-container {
+            width: 100%;
+            position: relative;
+            background: #000;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            overflow: hidden;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            /* V3 STRICT: No stretching */
+        }
+
+        /* 3. CSS UI Engineer */
+        .h1-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--text-dark);
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .content-block {
+            padding: 24px 20px;
+            background: #fff;
+            margin: 16px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+        }
+
+        /* CSS Rendered Gold Credit Card - No AI Img Limits */
+        .v3-css-card {
+            width: 100%;
+            background: linear-gradient(135deg, #FFEFD5 0%, #E6C287 100%);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 24px;
+            box-sizing: border-box;
+            box-shadow: 0 12px 24px rgba(212, 163, 91, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #6B4E22;
+        }
+
+        .v3-css-card::before {
+            content: '';
+            position: absolute;
+            width: 180%;
+            height: 180%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%);
+            top: -60%;
+            right: -60%;
+            pointer-events: none;
+        }
+
+        .v3-cta-btn {
+            width: 100%;
+            height: 52px;
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+            border-radius: 26px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(230, 33, 41, 0.3);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .v3-cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg);
+            animation: shine 2.5s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+
+            20% {
+                left: 200%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        .v3-cta-btn:active {
+            transform: scale(0.96);
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 4px 8px;
+            background: rgba(230, 33, 41, 0.08);
+            color: var(--brand-primary);
+            font-weight: 700;
+            border-radius: 4px;
+            border: 1px solid rgba(230, 33, 41, 0.1);
+        }
+
+        .gsap-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="v3-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <img src="http://file.market.xiaomi.com/thumbnail/PNG/l512/AppStore/02b8a1ee44a7f46f4b7d3571a1b359ebee2a9850a"
+                    style="width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"
+                    alt="度小满">
+                <div>
+                    <div style="font-weight: 900; font-size: 17px; color: var(--text-dark);">度小满</div>
+                    <div style="font-size: 12px; color: #888;">源自百度，安心信赖</div>
+                </div>
+            </div>
+            <div style="font-weight: 700; font-size:13px; color:var(--brand-primary); padding-right: 5px;">
+                官方版
+            </div>
+        </header>
+
+
+        <!-- MAIN SCROLL VIEW -->
+        <main class="v3-scroll-view">
+
+            <!-- VIDEO (Strict Compliance) -->
+            <section class="video-container">
+                <video id="v3-hero-video" class="video-player" src="./asset/duxiaoman.mp4" autoplay loop muted
+                    playsinline webkit-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="false">
+                </video>
+            </section>
+
+            <!-- HOOK (Content Strategist) -->
+            <section class="content-block gsap-reveal" style="z-index: 10; position: relative; margin-top: 10px;">
+                <h1 class="h1-title">资金周转，就找度小满</h1>
+                <p class="subtitle">额度高、放款快、息费透明。极速审批，最快1分钟到账，全方位守护您的资金安全。</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px;">
+                    <span class="tag">年化利率7.2%起</span>
+                    <span class="tag">最高额度20万</span>
+                    <span class="tag">最快1分钟到账</span>
+                </div>
+            </section>
+
+            <!-- TRUST METRICS (Content Strategist) -->
+            <section class="content-block gsap-reveal"
+                style="display: flex; justify-content: space-around; text-align: center; padding: 20px 10px;">
+                <div>
+                    <div style="font-weight: 900; font-size: 20px; color: var(--brand-primary);">4.9★</div>
+                    <div style="font-size: 11px; color: #999; margin-top:2px;">极高评分</div>
+                </div>
+                <div style="width: 1px; background: #eee;"></div>
+                <div>
+                    <div style="font-weight: 900; font-size: 20px; color: var(--text-dark);">1亿+</div>
+                    <div style="font-size: 11px; color: #999; margin-top:2px;">用户的选择</div>
+                </div>
+                <div style="width: 1px; background: #eee;"></div>
+                <div>
+                    <div style="font-weight: 900; font-size: 20px; color: var(--text-dark);">持牌</div>
+                    <div style="font-size: 11px; color: #999; margin-top:2px;">正规机构</div>
+                </div>
+            </section>
+
+            <!-- CSS UI CARD (CSS UI Engineer) - Depth 2 -->
+            <section class="content-block gsap-reveal"
+                style="background: transparent; box-shadow: none; padding-top: 5px;">
+                <h3 style="margin: 0 0 16px 0; font-weight:900; color: var(--text-dark);">您有一份预估额度待领取</h3>
+                <div class="v3-css-card">
+                    <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                        <span style="font-weight: 900; letter-spacing: 1px; font-size: 14px;">专属尊享额度 (元)</span>
+                        <span
+                            style="font-weight: 900; background:rgba(255,255,255,0.4); padding: 2px 8px; border-radius: 10px; font-size: 11px;">VIP</span>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <div style="font-size:36px; font-weight: 900; letter-spacing: 1px;">200,000</div>
+                    </div>
+                    <div
+                        style="display:flex; justify-content:space-between; width:100%; font-size: 12px; font-weight: 500; opacity: 0.9;">
+                        <span>支持随借随还</span>
+                        <span>按日计息，不借不收息</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-block gsap-reveal" style="background:#f4f5f8; padding: 20px;">
+                <h4 style="margin: 0 0 10px 0; color: #666; font-size: 14px;">四大平台保障</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; color: #999;">
+                    <div style="display: flex; align-items: center; gap: 6px;"><span
+                            style="color:var(--brand-primary)">✔</span> 信息加密保护</div>
+                    <div style="display: flex; align-items: center; gap: 6px;"><span
+                            style="color:var(--brand-primary)">✔</span> 官方持牌机构</div>
+                    <div style="display: flex; align-items: center; gap: 6px;"><span
+                            style="color:var(--brand-primary)">✔</span> 息费公开透明</div>
+                    <div style="display: flex; align-items: center; gap: 6px;"><span
+                            style="color:var(--brand-primary)">✔</span> 守护资金安全</div>
+                </div>
+            </section>
+
+            <div style="height: 40px;"></div>
+        </main>
+
+
+        <!-- FOOTER CTA -->
+        <footer class="v3-footer">
+            <button class="v3-cta-btn">立即下载 App 查看额度</button>
+            <div style="text-align: center; color: #B0B5BF; font-size: 10px; margin-top: 10px;">
+                贷款有风险，借款需谨慎；请根据个人能力合理使用<br>
+                过度借贷有害个人信用
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // V3 STRICT: Video Wakeup Hook
+            const video = document.getElementById('v3-hero-video');
+            if (video) {
+                video.play().catch(e => console.warn("V3: Initial play blocked, awaiting touch."));
+                const forcePlay = () => {
+                    if (video.paused) { video.play(); }
+                    document.body.removeEventListener('click', forcePlay);
+                    document.body.removeEventListener('touchstart', forcePlay);
+                };
+                document.body.addEventListener('click', forcePlay, { once: true });
+                document.body.addEventListener('touchstart', forcePlay, { once: true });
+            }
+
+            // V3 STRICT: Safe GSAP Animations
+            // Used ScrollTrigger to prevent "white void" if elements are far below the fold
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.utils.toArray('.gsap-reveal').forEach((elem) => {
+                ScrollTrigger.create({
+                    trigger: elem,
+                    start: "top 90%", // Trigger when top of element hits 90% of screen height
+                    onEnter: () => {
+                        gsap.to(elem, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" });
+                    },
+                    once: true // Animate only once
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
